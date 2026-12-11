@@ -1,0 +1,31 @@
+Row 123, checks of 2026-12-10 (target: the December 17, 2025 version, Table 2 Panel A column 1; ruling R1 (a))
+Match rule (the project lead's answer): our coefficient rounds to 0.075 at three decimals.
+Each line: check, ours, the authors', verdict.
+
+G1  respondents 2004-2023 after sample rules   130,009   131,324 (Dec. p. 9)   -1.0 percent, pass (band 2 percent)
+G1  after the tech exclusion                    123,010   124,385 (Dec. p. 9)   -1.1 percent, pass
+G2  weekly work hours, weighted mean            35.0      35.2 (Dec. p. 10)     -0.6 percent, pass
+G2  weekly work hours, weighted SD              30.4      30.4                  pass
+G2  weekly leisure hours, weighted mean         51.6      55.3                  -6.7 percent, FAIL (stop S3 as written; leisure is off the main output's chain;
+G2  weekly leisure hours, weighted SD           25.9      27.2                  -4.8 percent, FAIL  the paper lists leisure activities by example only)
+G3  observations, 2022-2023 regression          8,027     8,148 (Dec. p. 47)    -1.5 percent, pass (band 2 percent)
+    (before dropping rows with no exposure: 8,071, already below 8,148)
+
+MATCH (reported run: exposure by the three printed steps, footnote 19 of the December version)
+    coefficient, exposure rank x POST, work     0.0577 (t 1.97)   0.075 (t 2.57)   does not round to 0.075: MISS (-23 percent)
+    per interquartile step (x 50)               2.88 hours        3.75 hours
+Leisure, same regression (diagnostic, not a check: our leisure fails G2)
+                                                -0.0739 (t -2.25) -0.077 (t -2.73)
+
+Diagnostics on the reported route, one switch at a time (never the match):
+  rank over occupations in the sample           0.0569 (t 2.00)
+  rank weighted by ATUS weights, sample set     0.0538 (t 2.18)
+  work hours winsorized 1 and 99 percent        0.0551 (t 1.98)
+  work with 050103 and 050189 added             0.0570 (t 1.94)
+  tech exclusion 7380-7460 (NBER wording)       0.0505 (t 1.81), N 7,893; against the scored version's 0.063 (N 8,094): miss
+  exposure via Webb's own occ1990dd column      0.0415 (t 1.47), N 8,024 (first run, before the printed three steps were followed)
+First-pass grid on Webb's occ1990dd column (superseded): 0.028 to 0.042.
+
+Unrecoverable step: "Sporadic and minor changes since 2018 are classified manually" (December version, footnote 19).
+The authors cite atusdata.org (IPUMS ATUS, footnote 8): if they used its harmonized occupation variable, our
+2018-to-2010 Census code step differs from theirs. An IPUMS extract needs a sign-in (not made).

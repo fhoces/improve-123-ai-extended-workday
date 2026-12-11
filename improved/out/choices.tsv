@@ -1,0 +1,21 @@
+choice	options	chosen	why	paper line
+target version	NBER Feb 2025 (0.063, gpt-4o labels) / Dec 2025 (0.075, Eisfeldt file)	Dec 2025	project lead's ruling R1 (a), 2026-12-10	Dec p. 64 and footnote 22
+ATUS files	single-year 2022 and 2023 / multi-year 2003-2023	multi-year 2003-2023	covers G1 (2004-2023) and the runner-up; downloaded by the project lead	Dec p. 7
+occupation code	ATUS TEIO1OCD only / TEIO1OCD else CPS PEIO1OCD	TEIO1OCD else PEIO1OCD	unemployed keep the occupation of their CPS interview	Dec p. 9 and footnote 10; TXT lines 305 to 308
+labor force	TELFS 1-4 / any	TELFS 1 to 4	four labor market statuses; any TELFS gives 136,476 (+3.9 percent on G1)	TXT lines 295 to 296
+full-time students	TESCHFT=1 / TESCHENR=1, under 25	TESCHFT=1	full-time	Dec p. 9
+military and tech industry	TEIO1ICD else PEIO1ICD	TEIO1ICD else PEIO1ICD	same source as the occupation	Dec footnotes 9 and 11
+tech codes	6470-6780, 7380, 7460, 7490 / 7380-7460	the list	Dec footnote 11 (the NBER version gives a range)	Dec footnote 11
+work activities	050101, 050202, 050203, 050204, 050289 / plus 050103, 050189	the five codes	the paper's six labels; 050205 is inside 050289 in the 2003-2023 lexicon	Dec p. 9
+weekly hours	minutes/60 x 7, cap 168	as stated		Dec p. 9
+winsorizing work hours	no / 1 and 99 percent	no	weekly hours are bounded (0 to 168), the rule covers unbounded variables	Dec p. 10
+leisure (diagnostic only)	12 + 13 + (01 except 0103, plus 11, above 420 minutes)	as stated	the paper lists examples only	Dec p. 10
+2018 to 2010 Census occupation codes (respondents)	Census Bureau crosswalk, first 2010 code of a split or merge / IPUMS harmonized OCC2010 (sign-in, not tried)	code-change sheet first, then one-to-one rows	not stated for respondents (ATUS uses 2018 codes since 2020); the authors classify some codes by hand (Dec footnote 19)	Dec footnote 19
+2010 Census code to occ1990dd	Autor (2015) via ddorn.net, Webb fallback	Autor (2015)	the paper names it	TXT lines 579 to 580
+SOC 2010 to occ1990dd for exposure	three printed steps (Webb SOC to 2010 Census code, then Autor 2015 to occ1990dd) / Webb's own occ1990dd column / Census SOC crosswalk then Autor	three printed steps	follows the printed text; Webb's occ1990dd column differs from the Autor file on 35 of 476 Census codes	Dec footnote 19; TXT lines 575 to 580
+exposure variable	genaiexp_estz_total / core / supplemental	total	the occupation exposure the file calls total	Dec footnote 22
+percentile rank	over all occ1990dd with exposure / over the sample; unweighted / weighted; 1 to 100 by ceiling	all, unweighted, ceiling	ranked by year over occupations (TXT lines 582 to 585)	TXT lines 582 to 585
+weight	TUFNWGTP	TUFNWGTP	the final weight for 2022 and 2023	Dec p. 20
+controls	age and children continuous; sex, education (PEEDUCA), marital status (PEMARITL), race (PTDTRACE) as indicators	as stated	categories not stated	Dec p. 19
+fixed effects	occ1990dd, state x year (GESTFIPS), industry x year (TRDTIND1 else PRDTIND1), year-month, day of week	as stated		Dec p. 19
+clustering	two-way by occ1990dd and state	as stated	statsmodels groups with two columns	Dec p. 20
